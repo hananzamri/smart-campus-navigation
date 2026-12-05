@@ -1,5 +1,5 @@
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from time import perf_counter
 
 from data.campus_graph import build_campus_graph
@@ -13,6 +13,10 @@ app = Flask(__name__)
 # Load the real Sejong University campus graph
 campus = build_campus_graph()
 
+# Serve frontend homepage
+@app.route("/")
+def home():
+    return render_template("index.html")
 
 # Get all campus locations
 @app.route("/locations", methods=["GET"])
