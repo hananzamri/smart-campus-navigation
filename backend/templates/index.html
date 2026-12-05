@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejong Campus Navigator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Sejong Campus Navigator</h1>
+        <p>Smart Campus Navigation System</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+    
+        <section class="search-panel">
+            <h2>Find Your Route</h2>
+
+            <form id="route-form">
+
+                <!-- Starting Location -->
+                <div class="form-group">
+                    <label for="start">Starting Location</label>
+                    <select id="start" required>
+                        <option value="">Select starting location</option>
+                    </select>
+                </div>
+
+                <!-- Destination -->
+                <div class="form-group">
+                    <label for="goal">Destination</label>
+                    <select id="goal" required>
+                        <option value="">Select destination</option>
+                    </select>
+                </div>
+
+                <!-- Algorithm Selection -->
+                <fieldset class="form-group">
+                    <legend>Search Algorithm</legend>
+
+                    <label class="algorithm-option">
+                        <input type="radio" name="algorithm" value="bfs">
+                        BFS
+                        <small>Fewest connections</small>
+                    </label>
+
+                    <label class="algorithm-option">
+                        <input type="radio" name="algorithm" value="dijkstra" checked>
+                        Dijkstra
+                        <small>Shortest walking distance</small>
+                    </label>
+                </fieldset>
+
+                <!-- Buttons -->
+                <button type="submit" id="find-route">
+                    Find Route
+                </button>
+
+                <button type="button" id="reset-route">
+                    Reset
+                </button>
+
+            </form>
+
+            <p id="error-message" role="alert"></p>
+
+        </section>
+
+        <section class="map-panel">
+
+            <h2>Campus Map</h2>
+
+            <div class="map-container">
+
+                <!-- Campus Map Image -->
+                <img
+                    id="campus-map"
+                    src="{{ url_for('static', filename='campus_map.JPG') }}"
+                    alt="Sejong University Campus Map"
+                >
+
+                <!-- Route Visualization Layer -->
+                <svg id="route-overlay"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-hidden="true">
+                </svg>
+
+            </div>
+
+            <!-- Map Legend -->
+            <div class="map-legend">
+
+                <div class="legend-item">
+                    <span class="legend-start"></span>
+                    Starting Location
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-goal"></span>
+                    Destination
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-route"></span>
+                    Calculated Route
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Route Results -->
+        <section class="result-panel" aria-live="polite">
+            <h2>Route Results</h2>
+
+            <div class="result-item">
+                <span>Algorithm</span>
+                <strong id="result-algorithm">—</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Total Distance</span>
+                <strong id="result-distance">—</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Execution Time</span>
+                <strong id="result-time">—</strong>
+            </div>
+
+            <div class="result-item">
+                <span>Number of Connections</span>
+                <strong id="result-connections">—</strong>
+            </div>
+
+            <h3>Route Path</h3>
+
+            <ol id="result-path"></ol>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Sejong University | Algorithms Lab Project</p>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="{{ url_for('static', filename='coordinates.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
